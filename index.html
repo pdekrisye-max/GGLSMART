@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GGL Cerdas - Edukasi Gula, Garam, dan Lemak</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: linear-gradient(to bottom, #f0f8ff, #e6f7ff); color: #333; }
+        header { 
+            background-image: url('https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=800&h=300&fit=crop'); 
+            background-size: cover; 
+            background-position: center; 
+            background-repeat: no-repeat; 
+            color: white; 
+            text-align: center; 
+            padding: 40px 20px; 
+            position: relative; 
+        }
+        header::before { 
+            content: ''; 
+            position: absolute; 
+            top: 0; 
+            left: 0; 
+            right: 0; 
+            bottom: 0; 
+            background: rgba(0, 0, 0, 0.4); /* Overlay gelap untuk membuat teks lebih terbaca */
+            z-index: 1; 
+        }
+        header h1, header p { position: relative; z-index: 2; }
+        nav { background: #333; padding: 10px; text-align: center; }
+        nav a { color: white; margin: 0 15px; text-decoration: none; font-weight: bold; }
+        nav a:hover { color: #4CAF50; }
+        .container { max-width: 800px; margin: 20px auto; padding: 20px; background: white; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        .character { text-align: center; margin: 20px 0; }
+        .character img { width: 150px; height: auto; border-radius: 50%; }
+        .interactive { cursor: pointer; transition: transform 0.3s; }
+        .interactive:hover { transform: scale(1.1); }
+        .game { margin: 20px 0; }
+        .game button { background: #4CAF50; color: white; border: none; padding: 10px; margin: 5px; border-radius: 5px; cursor: pointer; }
+        .game button:hover { background: #45a049; }
+        .game img { width: 150px; height: auto; margin: 10px; border-radius: 5px; }
+        .progress-bar { width: 100%; background: #ddd; height: 20px; border-radius: 10px; overflow: hidden; }
+        .progress-fill { height: 100%; background: #4CAF50; width: 0%; transition: width 0.5s; }
+        .table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        .table th, .table td { border: 1px solid #ddd; padding: 10px; text-align: center; }
+        .table th { background: #f2f2f2; }
+        footer { text-align: center; padding: 10px; background: #333; color: white; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>GGL Cerdas</h1>
+        <p>Edukasi Interaktif tentang Gula, Garam, dan Lemak</p>
+    </header>
+    <nav>
+        <a href="#beranda">Beranda</a>
+        <a href="#batasan">Batasan & Anjuran</a>
+        <a href="#anjuran">Anjuran Sehat</a>
+        <a href="#game">Game Edukasi</a>
+        <a href="#bonus">Bonus Fitur</a>
+    </nav>
+
+    <div class="container" id="beranda">
+        <h2>Kenalan Yuk Sama GGL!</h2>
+        <p>GGL adalah singkatan dari Gula, Garam, dan Lemak. Mari kenali peran dan bahayanya!</p>
+        <div class="character">
+            <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=150&h=150&fit=crop" alt="Si Gula Manis" class="interactive" onclick="alert('Gula: Sumber energi, tapi berlebih menyebabkan diabetes dan obesitas!')">
+            <p><strong>Gula:</strong> Sumber energi cepat, tapi konsumsi berlebih bisa menyebabkan diabetes dan obesitas.</p>
+        </div>
+        <div class="character">
+            <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=150&h=150&fit=crop" alt="Kapten Garam" class="interactive" onclick="alert('Garam: Penting untuk cairan tubuh, tapi berlebih memicu hipertensi!')">
+            <p><strong>Garam:</strong> Penting untuk keseimbangan cairan tubuh, tapi berlebih bisa memicu hipertensi.</p>
+        </div>
+        <div class="character">
+            <img src="https://images.unsplash.com/photo-1589985270826-4b7bb135bc9d?w=150&h=150&fit=crop" alt="Si Lemak Lincah" class="interactive" onclick="alert('Lemak: Sumber energi, tapi jenuh berlebih meningkatkan kolesterol!')">
+            <p><strong>Lemak:</strong> Sumber energi dan pelindung organ, tapi konsumsi jenuh berlebih bisa menyebabkan kolesterol tinggi.</p>
+        </div>
+        <div class="interactive" onclick="showInfografis()">
+            <h3>Infografis Interaktif: Sehari Bersama GGL</h3>
+            <p>Klik untuk lihat timeline harian!</p>
+        </div>
+        <div id="infografis" style="display:none;">
+            <p>Pagi: Sarapan tinggi gula → Energi cepat tapi drop.</p>
+            <p>Siang: Makan tinggi garam → Risiko hipertensi.</p>
+            <p>Malam: Makan tinggi lemak → Pencernaan lambat.</p>
+        </div>
+    </div>
+
+    <div class="container" id="batasan">
+        <h2>Batasan & Anjuran Konsumsi</h2>
+        <table class="table">
+            <tr><th>Jenis</th><th>Batas Harian (WHO/Kemenkes)</th><th>Anjuran</th><th>Visual Progress</th></tr>
+            <tr><td>Gula</td><td>< 50g</td><td>Batasi minuman manis</td><td><div class="progress-bar"><div class="progress-fill" id="sugar-bar"></div></div></td></tr>
+            <tr><td>Garam</td><td>< 5g</td><td>Gunakan rempah</td><td><div class="progress-bar"><div class="progress-fill" id="salt-bar"></div></div></td></tr>
+            <tr><td>Lemak</td><td>< 70g</td><td>Metode memasak rendah lemak</td><td><div class="progress-bar"><div class="progress-fill" id="fat-bar"></div></div></td></tr>
+        </table>
+        <button onclick="updateProgress()">Update Konsumsi (Simulasi)</button>
+    </div>
+
+    <div class="container" id="anjuran">
+        <h2>Anjuran Sehat</h2>
+        <ul>
+            <li>Pilih makanan segar dan minim proses.</li>
+            <li>Gunakan rempah sebagai pengganti garam.</li>
+            <li>Ganti gula pasir dengan buah segar atau madu.</li>
+            <li>Gunakan metode memasak rendah lemak: kukus, rebus, panggang.</li>
+        </ul>
+        <div class="interactive" onclick="showPlate()">
+            <h3>Ilustrasi Piring Makan Seimbang</h3>
+            <p>Klik untuk lihat piring makan seimbang dan proporsi GGL!</p>
+        </div>
+        <div id="plate" style="display:none; text-align: center;">
+            <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=300&h=200&fit=crop" alt="Piring Makan Seimbang" style="width: 300px; height: auto; border-radius: 10px; margin: 10px 0;">
+            <p><strong>Proporsi Ideal (Berdasarkan WHO):</strong></p>
+            <ul style="text-align: left; display: inline-block;">
+                <li><strong>Sayur & Buah (50%):</strong> Rendah GGL – Sumber vitamin, serat, dan antioksidan. Contoh: Bayam, wortel, apel.</li>
+                <li><strong>Protein (25%):</strong> Rendah lemak – Sumber energi dan pembangunan tubuh. Contoh: Ayam tanpa kulit, ikan, kacang-kacangan.</li>
+                <li><strong>Karbohidrat (25%):</strong> Rendah gula/garam – Sumber energi utama. Contoh: Nasi merah, kentang, roti gandum.</li>
+            </ul>
+            <p><em>Tip GGL: Hindari tambahan gula/garam/lemak berlebih untuk menjaga kesehatan!</em></p>
+        </div>
+    </div>
+
+    <div class="container" id="game">
+        <h2>Tantangan GGL!</h2>
+        <div class="game">
+            <h3>Game 1: Tebak GGL-nya!</h3>
+            <p>Lihat gambar donat:</p>
+            <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=150&h=150&fit=crop" alt="Donat" class="interactive">
+            <br>
+            <button onclick="guess('gula')">Tinggi Gula</button>
+            <button onclick="guess('garam')">Tinggi Garam</button>
+            <button onclick="guess('lemak')">Tinggi Lemak</button>
+            <p id="feedback1"></p>
+        </div>
+        <div class="game">
+            <h3>Game 2: Pilih Menu Sehat</h3>
+            <p>Pilih menu harian:</p>
+            <div style="display: inline-block; text-align: center;">
+                <img src="https://images.unsplash.com/photo-1562967914-608f82629710?w=150&h=150&fit=crop" alt="Ayam Goreng" class="interactive">
+                <br>
+                <button onclick="chooseMenu('ayam')">Ayam Goreng (Tinggi Lemak)</button>
+            </div>
+            <div style="display: inline-block; text-align: center;">
+                <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=150&h=150&fit=crop" alt="Nasi Sayur Kukus" class="interactive">
+                <br>
+                <button onclick="chooseMenu('sayur')">Nasi + Sayur Kukus (Sehat)</button>
+            </div>
+            <p id="feedback2"></p>
+        </div>
+        <div class="game">
+            <h3>Game 3: Quiz Cepat GGL</h3>
+            <p>Berapa batas gula harian? <button onclick="quiz('50g')">50g</button> <button onclick="quiz('100g')">100g</button></p>
+            <p id="feedback3"></p>
+        </div>
+    </div>
+
+    <div class="container" id="bonus">
+        <h2>Bonus Fitur</h2>
+        <h3>Leaderboard</h3>
+        <p>Skor Anda: <span id="score">0</span></p>
+        <button onclick="addScore()">Tambah Skor (dari game)</button>
+        <p>Leaderboard: <span id="leaderboard"></span></p>
+    </div>
+
+    <footer>&copy; 2023 GGL Cerdas. Dibuat untuk edukasi kesehatan.</footer>
+
+    <script>
+        function showInfografis() { document.getElementById('infografis').style.display = 'block'; }
+        function showPlate() { document.getElementById('plate').style.display = 'block'; }
+        function updateProgress() {
+            document.getElementById('sugar-bar').style.width = '30%';
+            document.getElementById('salt-bar').style.width = '50%';
+            document.getElementById('fat-bar').style.width = '20%';
+        }
+        function guess(choice) { document.getElementById('feedback1').innerText = choice === 'gula' ? 'Benar! Donat tinggi gula.' : 'Salah, coba lagi!'; }
+        function chooseMenu(choice) { document.getElementById('feedback2').innerText = choice === 'sayur' ? 'Bagus! Menu sehat.' : 'Berlebih lemak, pilih yang lain.'; }
+        function quiz(choice) { document.getElementById('feedback3').innerText = choice === '50g' ? 'Benar!' : 'Salah, batasnya 50g.'; }
+        let score = parseInt(localStorage.getItem('score')) || 0;
+        document.getElementById('score').innerText = score;
+        function addScore() { score += 10; localStorage.setItem('score', score); document.getElementById('score').innerText = score; updateLeaderboard(); }
+        function updateLeaderboard() { document.getElementById('leaderboard').innerText = 'Anda: ' + score + ' poin'; }
+        updateLeaderboard();
+    </script>
+</body>
+</html>
